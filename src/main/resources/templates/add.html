@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<title>Add Channel</title>
+
+	<style>
+		/* Center the form */
+
+		body {
+
+			text-align: center;
+
+			font-family: Arial, sans-serif;
+
+		}
+
+
+
+		h1 {
+
+			color: #333;
+
+		}
+
+
+
+		form {
+
+			margin: 0 auto;
+
+			text-align: left;
+
+			width: 50%;
+			/* Adjust as needed */
+
+		}
+
+
+
+		label {
+
+			display: block;
+
+			margin-bottom: 10px;
+
+			color: #333;
+
+		}
+
+
+
+		input[type="text"],
+		input[type="number"] {
+
+			width: 100%;
+
+			padding: 8px;
+
+			margin-bottom: 20px;
+
+			border: 1px solid #ddd;
+
+		}
+
+
+
+		button[type="submit"] {
+
+			background-color: #cb997e;
+
+			color: white;
+
+			padding: 10px 20px;
+
+			border: none;
+
+			font-size: 16px;
+
+			cursor: pointer;
+
+		}
+
+
+
+		a {
+
+			color: #007bff;
+
+			text-decoration: none;
+
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<h1>Add Channel</h1>
+
+	<form method="post" th:action="@{/test/save}">
+
+		<label for="channelId">Channel ID:</label>
+
+		<input type="number" id="channelId" name="channelId" required><br>
+
+
+
+		<label for="channelDescription">Channel Description:</label>
+
+		<input type="text" id="channelDescription" name="channelDescription" required><br>
+
+
+
+		<label for="channelClass">Channel Class:</label>
+
+		<input type="text" id="channelClass" name="channelClass" required><br>
+
+
+
+		<label for="classId">Class ID:</label>
+
+		<input type="number" id="classId" name="classId" required><br>
+
+
+
+		<label for="channelTotal">Channel Total:</label>
+
+		<input type="text" id="channelTotal" name="channelTotal" required><br>
+
+
+
+		<label for="channelTotalId">Channel Total ID:</label>
+
+		<input type="number" id="channelTotalId" name="channelTotalId" required><br>
+
+
+
+		<button type="submit">Save</button>
+
+	</form>
+
+	<a href="/test" class="btn btn-primary">Back to List</a>
+
+</body>
+
+</html>

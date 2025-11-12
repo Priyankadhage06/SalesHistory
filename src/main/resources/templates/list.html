@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>List Channels</title>
+
+    <style>
+
+        /* Center the table and headings */
+
+        body {
+
+            text-align: center;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        h1 {
+
+            color: #333;
+
+        }
+
+        table {
+
+            margin: 0 auto;
+
+            text-align: left;
+
+            border-collapse: collapse;
+
+            width: 80%; /* Adjust as needed */
+
+        }
+
+ 
+
+        th, td {
+
+            border: 1px solid #ddd;
+
+            padding: 8px;
+
+            text-align: left;
+
+        }
+
+ 
+
+        th {
+
+            background-color: #f2f2f2;
+
+            color: #333;
+
+        }
+
+ 
+
+        tr:hover {
+
+            background-color: #f5f5f5;
+
+        }
+
+ 
+
+        .btn {
+
+            padding: 8px 16px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+        }
+
+ 
+
+        .btn-success {
+
+            background-color: #b7b7a4;
+
+            color: white;
+
+        }
+
+ 
+
+        .btn-primary {
+
+            background-color: #ddbea9;
+
+            color: white;
+
+        }
+
+ 
+
+        .btn-danger {
+
+            background-color: #cb997e;
+
+            color: white;
+
+        }
+
+ 
+
+        /* Add spacing between table and button */
+
+        .button-container {
+
+            margin-top: 20px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>SALES HISTORY</h1>
+
+    <h2>LIST OF CHANNELS</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Channel ID</th>
+
+                <th>Channel Description</th>
+
+                <th>Channel Class</th>
+
+                <th>Class ID</th>
+
+                <th>Channel Total</th>
+
+                <th>Channel Total ID</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr th:each="channel : ${channels}">
+
+                <td th:text="${channel.channelId}"></td>
+
+                <td th:text="${channel.channelDescription}"></td>
+
+                <td th:text="${channel.channelClass}"></td>
+
+                <td th:text="${channel.classId}"></td>
+
+                <td th:text="${channel.channelTotal}"></td>
+
+                <td th:text="${channel.channelTotalId}"></td>
+
+                <td>
+
+                    <a th:href="@{/test/edit/{id}(id=${channel.channelId})}" class="btn btn-primary">Edit</a>
+
+                    <a th:href="@{/test/delete/{id}(id=${channel.channelId})}" class="btn btn-danger">Delete</a>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- Add spacing between table and button using a div -->
+
+    <div class="button-container">
+
+        <a th:href="@{/test/add}" class="btn btn-success">Add Channel</a>
+
+    </div>
+
+</body>
+
+</html>
+
+ 
